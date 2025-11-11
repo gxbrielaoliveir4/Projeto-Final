@@ -1,0 +1,375 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.main-header {
+  position: fixed; /* Fixa no topo, como os botões */
+  top: 0;
+  left: 0;
+  width: 100%; /* Ocupa toda a largura */
+  z-index: 999; /* Fica logo abaixo dos botões de tema */
+  padding: 10px 15px; /* Espaçamento interno */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: background-color 0.3s linear, color 0.3s linear;
+}
+
+.light-header {
+  /* Define o fundo da barra de navegação no tema claro */
+  background-color: #dfc6fa; /* Usando uma cor clara do seu tema */
+  color: #1a150e; /* Cor do ícone e texto */
+}
+
+.darker-header {
+  /* Define o fundo da barra de navegação no tema escuro */
+  background-color: #20002c; /* Usando a cor escura do seu tema */
+  color: white; /* Cor do ícone e texto */
+}
+
+/*Estilo para o Ícone do Projeto */
+.header-icon {
+  font-size: 2rem;
+  color: inherit; /*Herda a cor do tema do body (light/darker)*/
+}
+
+body {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  font-family: "Work Sans", sans-serif;
+  min-height: 100vh;
+  padding-top: 80px;
+  overflow-x: hidden; /*alterado*/
+}
+
+.light {
+  background-image: linear-gradient(100deg, #dfc6fa, #ffffff);
+  color: #1a150e;
+  transition: 0.3s linear;
+}
+
+.darker {
+  background-image: linear-gradient(100deg, #20002c, #cbb4d4);
+  color: white;
+  transition: 0.3s linear;
+}
+
+#task-form {
+  margin: 0 1rem;
+  min-height: 10vh;
+  width: 100%;
+}
+
+/* Div dos botões do tema */
+.row-container {
+  position: static;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.theme-selector {
+  border: 1px solid #d1dae3;
+  border-radius: 100%;
+  height: 35px;
+  margin: 0 8px;
+  transition: tranform 150ms ease-in-out, box-shadow 200ms ease-in-out;
+  width: 35px;
+}
+
+.theme-selector:hover {
+  box-shadow: white 0 0 8px;
+  cursor: pointer;
+}
+
+.theme-selector:active {
+  transform: scale(0.95);
+}
+
+.light-theme {
+  background-image: linear-gradient(100deg, #dfc6fa, #ffffff);
+}
+
+.darker-theme {
+  background-image: linear-gradient(100deg, #20002c, #cbb4d4);
+}
+
+/*Personalizando titulo */
+#title {
+  text-align: center;
+  display: block;
+  width: 100%;
+  margin-top: 30px;
+  margin-bottom: 10px;
+  font-size: 3rem;
+}
+
+/* Animação do cursor */
+
+@keyframes animated-cursor {
+  from {
+    border-right-color: rgba(0, 0, 0, 0.75);
+  }
+  to {
+    border-right-color: transparent;
+  }
+}
+
+@keyframes darker-animated-cursor {
+  from {
+    border-right-color: #20002c;
+  }
+  to {
+    border-right-color: transparent;
+  }
+}
+
+form {
+  display: flex;
+  font-size: 1.7rem;
+  justify-content: center;
+  margin: 15px 0;
+  padding: 0.8rem;
+  width: 100%;
+}
+
+form input {
+  padding: 10px;
+  font-size: 17px;
+  border: none;
+  outline: none;
+  border-top-left-radius: 17px;
+  border-bottom-left-radius: 17px;
+  max-width: 500px;
+  transition: background-color 200ms ease-in-out;
+  width: 100%;
+}
+
+/* Input dos temas*/
+
+form input.light-input {
+  background-color: #cbb4d4;
+  color: #1a150e;
+}
+
+form input.light-input::placeholder {
+  color: #1a150e;
+  opacity: 0.7;
+}
+
+form input.darker-input {
+  background-color: #20002c;
+  color: white;
+}
+
+form input.darker-input::placeholder {
+  color: white;
+  opacity: 0.7;
+}
+
+form input:hover {
+  cursor: text;
+}
+
+form input.light-input:hover {
+  background-color: #cbb4d4;
+}
+
+form input.darker-input:hover {
+  background-color: #20002c;
+}
+
+button {
+  border: none;
+  outline: none;
+  transition: box-shadow 200ms ease, background-color 200ms ease-in-out;
+}
+
+button:hover {
+  cursor: pointer;
+}
+
+/* Botao temas*/
+
+button.light-button {
+  background-color: #20002c;
+  color: white;
+}
+
+button.light-button:hover {
+  background-color: #cbb4d4;
+}
+
+button.darker-button {
+  background-color: #cbb4d4;
+  color: white;
+}
+
+button.darker-button:hover {
+  background-color: #20002c;
+}
+
+form button {
+  padding: 10px;
+  font-size: 17px;
+  border-top-right-radius: 15px;
+  border-bottom-right-radius: 15px;
+  min-width: 100px;
+}
+
+#container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  max-width: 1200px;
+}
+
+.todo-list {
+  min-width: 25%;
+  overflow: hidden;
+  list-style: none;
+}
+
+.todo {
+  margin: 1rem;
+  /* background: rgb(247, 226, 223); */
+  /* color: black; */
+  font-size: 19px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.25em 0.5em;
+  border-radius: 30px;
+  transition: background-color 200ms ease-in-out;
+}
+
+/* Tema dos itens */
+.light-todo {
+  background-color: #cbb4d4;
+}
+
+.darker-todo {
+  background-color: #20002c;
+}
+
+.todo li {
+  padding: 7px;
+  font-size: 20px;
+  flex: 1;
+  border-radius: 30px;
+  /* envolve os links */
+  overflow-wrap: anywhere;
+  margin-right: 0.5rem;
+}
+
+.concluir-btn,
+.editar-btn,
+.deletar-btn {
+  /* Define o tamanho fixo para criar quadrados uniformes */
+  width: 35px;
+  height: 35px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%; /* Faz o botão ser redondo */
+  font-size: 14px; /* Tamanho do ícone */
+  cursor: pointer;
+  border: none;
+  margin-left: 8px; /* Espaço entre os botões */
+}
+
+.concluir-btn i,
+.editar-btn i,
+.deletar-btn i,
+.fa-trash,
+.fa-check,
+.fa-edit,
+.fa-save {
+  pointer-events: none; /*SOMENTE os ícones são ignorados pelo clique */
+}
+
+.todo-item {
+  padding: 0rem 0.5rem;
+}
+
+.fa-trash,
+.fa-check {
+  pointer-events: none;
+}
+
+.completo {
+  transition: 0.2s;
+  text-decoration: line-through;
+  opacity: 0.5;
+}
+
+.fall {
+  transition: 0.5s;
+  transform: translateY(45rem) rotateZ(45deg);
+  opacity: 0;
+}
+
+/* Responsividade */
+@media only screen and (max-width: 1000px) {
+  .flexrow-container {
+    align-self: unset;
+    margin-right: 0;
+  }
+}
+
+@media only screen and (max-width: 600px) {
+  .row-container {
+    right: 4vw; /* Distância da direita, relativa à largura da tela */
+    top: 2vh; /* Distância do topo, relativa à altura da tela */
+  }
+}
+
+@media only screen and (max-width: 800px) {
+  #header {
+    font-size: 2rem;
+  }
+}
+
+#title {
+  animation: animated-text 3s steps(16, end) 0.5s 1 normal both,
+    animated-cursor 750ms steps(16, end) infinite;
+  margin-bottom: 10px;
+  margin-top: 30px;
+  max-width: 330px;
+}
+
+@media only screen and (max-width: 400px) {
+  #header {
+    font-size: 1.5rem;
+  }
+}
+
+#title {
+  animation: animated-text 3.5s steps(16, end) 0.5s 1 normal both,
+    animated-cursor 750ms steps(16, end) infinite;
+  max-width: 255px;
+}
+
+@media only screen and (max-width: 400px) {
+  form {
+    align-items: center;
+    flex-direction: column;
+  }
+
+  form input {
+    border-radius: 17px;
+  }
+
+  form button {
+    border-radius: 15px;
+    margin-top: 15px;
+    width: 50%;
+  }
+  form > button.light-button {
+    box-shadow: 0 0 5px lightgray;
+  }
+}

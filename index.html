@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Google Font: Work Sans -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <!-- font awesome (https://fontawesome.com) para icones básicos; source: https://cdnjs.com/libraries/font-awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+      integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link rel="stylesheet" href="CSS/style.css" />
+    <title>Projeto Final</title>
+  </head>
+  <body>
+    <header class="main-header">
+      <div class="header-icon">
+        <i class="fa-solid fa-list-check"></i>
+      </div>
+
+      <div class="row-container">
+        <div class="theme-selector light-theme"></div>
+        <div class="theme-selector darker-theme"></div>
+      </div>
+    </header>
+
+    <h1 id="title">ToDo-List</h1>
+
+    <div id="task-form">
+      <form>
+        <input
+          class="todo-input"
+          type="text"
+          name="taks"
+          placeholder="Adicione a tarefa..."
+        />
+        <button class="todo-btn" type="submit">Adicionar</button>
+      </form>
+    </div>
+
+    <div id="container">
+      <ul class="todo-list">
+        <!-- (Formato Básico)
+            <div class="todo">
+                itens adicionados a lista:
+                <li></li>
+                <button>apagar</button>
+                <button>concluido</button>
+            </div> -->
+      </ul>
+    </div>
+    <script src="JS/index.js"></script>
+  </body>
+</html>
