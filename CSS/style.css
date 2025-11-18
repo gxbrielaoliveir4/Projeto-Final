@@ -334,24 +334,11 @@ form button {
   }
 }
 
-#title {
-  animation: animated-text 3s steps(16, end) 0.5s 1 normal both,
-    animated-cursor 750ms steps(16, end) infinite;
-  margin-bottom: 10px;
-  margin-top: 30px;
-  max-width: 330px;
-}
 
 @media only screen and (max-width: 400px) {
   #header {
     font-size: 1.5rem;
   }
-}
-
-#title {
-  animation: animated-text 3.5s steps(16, end) 0.5s 1 normal both,
-    animated-cursor 750ms steps(16, end) infinite;
-  max-width: 255px;
 }
 
 @media only screen and (max-width: 400px) {
